@@ -1,18 +1,20 @@
-# 🧩 Puzzle Deslizante 15 (DOM)
+# 🧩 15-Puzzle Sliding Game (DOM)
 
-Juego clásico del puzzle deslizante de 15 piezas desarrollado con HTML5, CSS3 y JavaScript puro (manipulación del DOM).
+Classic 15-puzzle sliding game built with HTML5, CSS3, and Vanilla JavaScript (DOM manipulation).
 
-## ✨ Características
+## ✨ Features
 
-- **Mezcla garantizada:** Algoritmo de 150 movimientos aleatorios válidos desde el estado resuelto para asegurar que todas las partidas tengan solución.
-- **Modo de prueba rápida:** Botón _"Casi Ordena"_ para comprobar la detección de victoria al instante.
-- **Cronómetro integrado:** Calcula automáticamente los segundos empleados en completar el tablero.
-- **Diseño Responsive:** Adaptado tanto a escritorio como a dispositivos móviles.
+- **Guaranteed Solvable Shuffle:** Algorithm that performs 150 valid random moves from the solved state to ensure every board is solvable.
+- **Quick Test Mode:** _"Casi Ordena"_ (Almost Solved) button to instantly test the win condition.
+- **Detailed Timer:** Automatically calculates and displays the exact time taken to solve the puzzle in hours, minutes, and seconds.
+- **Responsive Design:** Adapted for both desktop and mobile devices.
 
-## 🚀 Estructura del proyecto
+## 🚀 Project Structure
 
+```text
 ├── index.html
 ├── README.md
 └── img/
-├── 1.gif ... 15.gif
-└── blanco.gif
+    ├── 1.gif ... 15.gif
+    └── blanco.gif
+```
