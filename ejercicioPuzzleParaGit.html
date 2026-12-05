@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Puzzle 15 - DOM</title>
+    <link rel="stylesheet" href="stylePuzzleParaGit.css" />
+  </head>
+  <body>
+    <main class="contenedor">
+      <header>
+        <h1>Puzzle Deslizante 15</h1>
+        <p class="subtitulo">
+          Haz clic en las fichas adyacentes al espacio vacío para ordenarlas
+        </p>
+      </header>
+
+      <table id="puzzle">
+        <tr>
+          <td>
+            <img
+              id="1"
+              src="img/1.gif"
+              alt="Ficha 1"
+              onclick="moverFicha(this)"
+            />
+          </td>
+          <td>
+            <img
+              id="2"
+              src="img/2.gif"
+              alt="Ficha 2"
+              onclick="moverFicha(this)"
+            />
+          </td>
+          <td>
+            <img
+              id="3"
+              src="img/3.gif"
+              alt="Ficha 3"
+              onclick="moverFicha(this)"
+            />
+          </td>
+          <td>
+            <img
+              id="4"
+              src="img/4.gif"
+              alt="Ficha 4"
+              onclick="moverFicha(this)"
+            />
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <img
+              id="5"
+              src="img/5.gif"
+              alt="Ficha 5"
+              onclick="moverFicha(this)"
+            />
+          </td>
+          <td>
+            <img
+              id="6"
+              src="img/6.gif"
+              alt="Ficha 6"
+              onclick="moverFicha(this)"
+            />
+          </td>
+          <td>
+            <img
+              id="7"
+              src="img/7.gif"
+              alt="Ficha 7"
+              onclick="moverFicha(this)"
+            />
+          </td>
+          <td>
+            <img
+              id="8"
+              src="img/8.gif"
+              alt="Ficha 8"
+              onclick="moverFicha(this)"
+            />
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <img
+              id="9"
+              src="img/9.gif"
+              alt="Ficha 9"
+              onclick="moverFicha(this)"
+            />
+          </td>
+          <td>
+            <img
+              id="10"
+              src="img/10.gif"
+              alt="Ficha 10"
+              onclick="moverFicha(this)"
+            />
+          </td>
+          <td>
+            <img
+              id="11"
+              src="img/11.gif"
+              alt="Ficha 11"
+              onclick="moverFicha(this)"
+            />
+          </td>
+          <td>
+            <img
+              id="12"
+              src="img/12.gif"
+              alt="Ficha 12"
+              onclick="moverFicha(this)"
+            />
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <img
+              id="13"
+              src="img/13.gif"
+              alt="Ficha 13"
+              onclick="moverFicha(this)"
+            />
+          </td>
+          <td>
+            <img
+              id="14"
+              src="img/14.gif"
+              alt="Ficha 14"
+              onclick="moverFicha(this)"
+            />
+          </td>
+          <td>
+            <img
+              id="15"
+              src="img/15.gif"
+              alt="Ficha 15"
+              onclick="moverFicha(this)"
+            />
+          </td>
+          <td>
+            <img
+              id="blanco"
+              src="img/blanco.gif"
+              alt="Espacio vacío"
+              onclick="moverFicha(this)"
+            />
+          </td>
+        </tr>
+      </table>
+
+      <div class="botones">
+        <button id="revolver_fichas" onclick="revolverFichas()">
+          Revolver Fichas
+        </button>
+        <button id="boton" onclick="casiOrdena()">Casi Ordena</button>
+      </div>
+    </main>
+
+    <script>
+      fechaInicio = new Date(); // Fecha inicial para calcular el tiempo que se tarda en resolver el puzzle
+      function moverFicha(fichaPulsada) {
+        let fichas = document.querySelectorAll("img");
+        let fichaBlanca = null;
+        /*Bucle para encontrar la ficha blanca*/
+        for (let ficha of fichas) {
+          if (ficha.src.includes("blanco.gif")) {
+            fichaBlanca = ficha;
+            break;
+          }
+        }
+        /* Si hemos pulsado la ficha blanca no hacemos nada */
+        if (fichaPulsada === fichaBlanca) {
+          return;
+        }
+
+        const celdaPulsada = fichaPulsada.parentElement; // Nos da el td
+        const filaPulsada = celdaPulsada.parentElement.rowIndex; // Nos da la posicion del tr en el que estamos de entre todos los tr
+        const colPulsada = celdaPulsada.cellIndex; // Nos da la posicion del td en el que estamos de entre todos los td del mismo tr
+
+        const celdaBlanca = fichaBlanca.parentElement; // Nos da el td
+        const filaBlanca = celdaBlanca.parentElement.rowIndex; // Nos da la posicion del tr en el que estamos de entre todos los tr
+        const colBlanca = celdaBlanca.cellIndex; // Nos da la posicion del td en el que estamos de entre todos los td del mismo tr
+
+        // Si solo hay una distancia de separación es adyacente
+        const esAdyacente =
+          Math.abs(filaPulsada - filaBlanca) +
+            Math.abs(colPulsada - colBlanca) ===
+          1; // Si la suma de las distancias es 1, significa que están adyacentes
+
+        if (esAdyacente) {
+          // Intercambiamos las fichas si son adyacentes
+          const tempSrc = fichaPulsada.src;
+          fichaPulsada.src = fichaBlanca.src;
+          fichaBlanca.src = tempSrc;
+
+          // Comprobamos si el puzle está resuelto
+          comprobarVictoria();
+        }
+      }
+      function comprobarVictoria() {
+        let fichas = document.querySelectorAll("img");
+        for (let i = 0; i < 15; i++) {
+          if (!fichas[i].src.endsWith("/" + (i + 1) + ".gif")) {
+            return;
+          }
+        }
+        let fechaFin = new Date(); // Fecha final para calcular el tiempo que se tarda en resolver el puzzle
+        let tiempoCalculado = Math.floor((fechaFin - fechaInicio) / 1000); // Tiempo en segundos (con las 2 fechas)
+
+        // Calculamos horas, minutos y segundos a partir de tiempoCalculado
+        let horas = Math.floor(tiempoCalculado / 3600);
+        let minutos = Math.floor((tiempoCalculado % 3600) / 60);
+        let segundos = tiempoCalculado % 60;
+
+        // Construimos el texto detallado mostrando horas y minutos solo si son necesarios
+        let textoTiempo = "";
+        if (horas > 0) {
+          textoTiempo += horas + (horas === 1 ? " hora, " : " horas, ");
+        }
+        if (minutos > 0 || horas > 0) {
+          textoTiempo +=
+            minutos + (minutos === 1 ? " minuto y " : " minutos y ");
+        }
+        textoTiempo += segundos + (segundos === 1 ? " segundo" : " segundos");
+
+        alert("Has ganado, has tardado: " + textoTiempo);
+        fechaInicio = new Date(); // Fecha inicial para calcular el tiempo que se tarda en resolver el puzzle
+      }
+      function revolverFichas() {
+        fechaInicio = new Date(); // Fecha inicial para calcular el tiempo que se tarda en resolver el puzzle
+        const imagenes = document.querySelectorAll("img");
+
+        // Primero dejamos el tablero ordenado para partir de una base válida
+        for (let i = 0; i < 15; i++) {
+          imagenes[i].src = `img/${i + 1}.gif`;
+        }
+        imagenes[15].src = "img/blanco.gif";
+
+        // Hacemos 150 movimientos aleatorios válidos desde la posición blanca
+        let posBlanco = 15; // Posición actual del hueco blanco (0 a 15)
+
+        for (let i = 0; i < 150; i++) {
+          const fila = Math.floor(posBlanco / 4);
+          const col = posBlanco % 4;
+          const vecinos = [];
+
+          // Guardamos los índices de las fichas adyacentes válidas
+          if (fila > 0) vecinos.push(posBlanco - 4); // Arriba
+          if (fila < 3) vecinos.push(posBlanco + 4); // Abajo
+          if (col > 0) vecinos.push(posBlanco - 1); // Izquierda
+          if (col < 3) vecinos.push(posBlanco + 1); // Derecha
+
+          // Elegimos uno de los vecinos al azar
+          const vecinoAleatorio =
+            vecinos[Math.floor(Math.random() * vecinos.length)];
+
+          // Intercambiamos las imágenes
+          const tempSrc = imagenes[posBlanco].src;
+          imagenes[posBlanco].src = imagenes[vecinoAleatorio].src;
+          imagenes[vecinoAleatorio].src = tempSrc;
+
+          // Actualizamos dónde está ahora el hueco blanco
+          posBlanco = vecinoAleatorio;
+        }
+      }
+      function casiOrdena() {
+        fechaInicio = new Date(); // Fecha inicial para calcular el tiempo que se tarda en resolver el puzzle
+        const imagenes = document.querySelectorAll("img");
+
+        // Colocamos de la 1 a la 14 en su posición correcta
+        for (let i = 0; i < 14; i++) {
+          imagenes[i].src = `img/${i + 1}.gif`;
+        }
+
+        // Intercambiamos la 15 y la blanca en las dos últimas celdas
+        imagenes[14].src = "img/blanco.gif";
+        imagenes[15].src = "img/15.gif";
+      }
+    </script>
+  </body>
+</html>
